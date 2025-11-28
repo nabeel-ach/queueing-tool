@@ -64,7 +64,7 @@ class TestQueueServers:
         nbin = n // 6 - 1  # np.floor( np.exp( lam * upb) - 1 )
         bins = np.zeros(nbin + 2)
         bins[1:-1] = upb - np.log(np.arange(nbin, 0, -1)) / lamh
-        bins[-1] = np.infty
+        bins[-1] = np.inf
 
         N = np.histogram(dep, bins=bins)[0]
         pp = 1 - np.exp(-lamh * bins)

@@ -153,7 +153,7 @@ class TestQueueNetwork:
                  4: {'num_servers': 500}}
 
         qn = qt.QueueNetwork(g, q_classes=q_cls, q_args=q_arg, seed=17)
-        qn.max_agents = np.infty
+        qn.max_agents = np.inf
         qn.initialize(queues=range(g.number_of_edges()))
 
         qn.simulate(n=50000)
@@ -428,7 +428,7 @@ class TestQueueNetwork:
     @staticmethod
     def test_QueueNetwork_properties(qn):
         qn.clear()
-        assert qn.time == np.infty
+        assert qn.time == np.inf
         assert qn.num_edges == qn.nE
         assert qn.num_vertices == qn.nV
         assert qn.num_nodes == qn.nV

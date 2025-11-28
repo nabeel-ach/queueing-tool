@@ -35,7 +35,7 @@ class TestQueueServers:
         q.set_num_servers(2 * nSe)
 
         Se2 = q.num_servers
-        q.set_num_servers(np.infty)
+        q.set_num_servers(np.inf)
 
         assert Se1 == nSe
         assert Se2 == 2 * nSe

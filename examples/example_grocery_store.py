@@ -64,7 +64,7 @@ qn.g.set_pos(pos)
 #        bgcolor=[0,0,0,0], bbox_inches='tight')
 
 # List the maximum number of agents from the default of 1000 to infinity
-qn.max_agents = np.infty
+qn.max_agents = np.inf
 
 # Before any simulations can take place the network must be initialized to
 # allow arrivals from outside the network. This specifies that only type 1

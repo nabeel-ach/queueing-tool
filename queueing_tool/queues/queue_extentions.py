@@ -1,6 +1,6 @@
 from heapq import heappush, heappop
 
-from numpy import logical_or, infty
+from numpy import logical_or, inf as infty
 import numpy as np
 
 from queueing_tool.queues.agents import Agent
@@ -284,7 +284,7 @@ class InfoQueue(LossQueue):
     **kwargs :
         Extra parameters to pass to :class:`.LossQueue`.
     """
-    def __init__(self, net_size=1, AgentFactory=InfoAgent, qbuffer=np.infty, **kwargs):
+    def __init__(self, net_size=1, AgentFactory=InfoAgent, qbuffer=np.inf, **kwargs):
         super(InfoQueue, self).__init__(AgentFactory=AgentFactory, qbuffer=qbuffer, **kwargs)
 
         self.networking(net_size)
