@@ -6,12 +6,12 @@ Queues and agents
 Queues
 ------
 
-   .. autoclass:: QueueServer(num_servers=1, edge=(0,0,0,1), arrival_f=lambda t: t + np.random.exponential(1), service_f=lambda t: t + np.random.exponential(0.9), AgentFactory=Agent, keep_data=False, active_cap=np.infty, deactive_t=np.infty, coloring_sensitivity=2, **kwargs)
+   .. autoclass:: QueueServer(num_servers=1, edge=(0,0,0,1), arrival_f=lambda t: t + np.random.exponential(1), service_f=lambda t: t + np.random.exponential(0.9), AgentFactory=Agent, keep_data=False, active_cap=np.inf, deactive_t=np.inf, coloring_sensitivity=2, **kwargs)
       :members:
    .. autoclass:: LossQueue
       :show-inheritance:
       :members:
-   .. autoclass:: InfoQueue(net_size=1, AgentFactory=InfoAgent, qbuffer=np.infty, **kwargs)
+   .. autoclass:: InfoQueue(net_size=1, AgentFactory=InfoAgent, qbuffer=np.inf, **kwargs)
       :show-inheritance:
       :members:
    .. autoclass:: ResourceQueue(num_servers=10, AgentFactory=ResourceAgent, qbuffer=0, **kwargs)

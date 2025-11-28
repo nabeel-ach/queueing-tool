@@ -383,7 +383,7 @@ def set_types_rank(g, rank, pType2=0.1, pType3=0.1, seed=None, **kwargs):
 
     dest_pos = np.array([g.vp(v, 'pos') for v in dests])
     nFCQ = int(pType3 * g.number_of_nodes())
-    min_g_dist = np.ones(nFCQ) * np.infty
+    min_g_dist = np.ones(nFCQ) * np.inf
     ind_g_dist = np.ones(nFCQ, int)
 
     r, theta = np.random.random(nFCQ) / 500., np.random.random(nFCQ) * 360.

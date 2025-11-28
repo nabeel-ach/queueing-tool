@@ -405,7 +405,7 @@ class QueueNetwork(object):
             e = self._fancy_heap.array_edges[0]
             t = self.edge2queue[e]._time
         else:
-            t = np.infty
+            t = np.inf
         return t
 
     def animate(self, out=None, t=None, line_kwargs=None,
@@ -526,7 +526,7 @@ class QueueNetwork(object):
         lines = ax.add_collection(lines)
         scatt = ax.scatter(**scat_args)
 
-        t = np.infty if t is None else t
+        t = np.inf if t is None else t
         now = self._t
 
         def update(frame_number):
@@ -659,7 +659,7 @@ class QueueNetwork(object):
         net._route_probs = copy.deepcopy(self._route_probs)
 
         if net._initialized:
-            keys = [q._key() for q in net.edge2queue if q._time < np.infty]
+            keys = [q._key() for q in net.edge2queue if q._time < np.inf]
             net._fancy_heap = PriorityQueue(keys, net.nE)
 
         return net
@@ -980,7 +980,7 @@ class QueueNetwork(object):
             self.edge2queue[ei].set_active()
             self.num_agents[ei] = self.edge2queue[ei]._num_total
 
-        keys = [q._key() for q in self.edge2queue if q._time < np.infty]
+        keys = [q._key() for q in self.edge2queue if q._time < np.inf]
         self._fancy_heap = PriorityQueue(keys, self.nE)
         self._initialized = True
 
@@ -1301,7 +1301,7 @@ class QueueNetwork(object):
 
     def _simulate_next_event(self, slow=True):
         if self._fancy_heap.size == 0:
-            self._t = np.infty
+            self._t = np.inf
             return
 
         q1k = self._fancy_heap.pop()
@@ -1339,7 +1339,7 @@ class QueueNetwork(object):
                     self._update_graph_colors(qedge=q1.edge)
                     self._prev_edge = q1.edge
 
-                if q2._active and self.max_agents < np.infty and \
+                if q2._active and self.max_agents < np.inf and \
                         np.sum(self.num_agents) > self.max_agents - 1:
                     q2._active = False
 
@@ -1356,14 +1356,14 @@ class QueueNetwork(object):
             if new_q2k[0] != q2k[0]:
                 self._fancy_heap.push(*new_q2k)
 
-                if new_q1k[0] < np.infty and new_q1k != new_q2k:
+                if new_q1k[0] < np.inf and new_q1k != new_q2k:
                     self._fancy_heap.push(*new_q1k)
             else:
-                if new_q1k[0] < np.infty:
+                if new_q1k[0] < np.inf:
                     self._fancy_heap.push(*new_q1k)
 
         elif event == 1:  # This is an arrival
-            if q1._active and self.max_agents < np.infty and \
+            if q1._active and self.max_agents < np.inf and \
                     np.sum(self.num_agents) > self.max_agents - 1:
                 q1._active = False
 
@@ -1375,7 +1375,7 @@ class QueueNetwork(object):
                 self._prev_edge = q1.edge
 
             new_q1k = q1._key()
-            if new_q1k[0] < np.infty:
+            if new_q1k[0] < np.inf:
                 self._fancy_heap.push(*new_q1k)
 
     def start_collecting_data(self, queues=None, edge=None, edge_type=None):

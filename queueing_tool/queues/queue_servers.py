@@ -4,7 +4,7 @@ import numbers
 from heapq import heappush, heappop
 
 from numpy.random import uniform, exponential
-from numpy import infty
+from numpy import inf as infty
 import numpy as np
 
 from queueing_tool.queues.agents import Agent, InftyAgent
